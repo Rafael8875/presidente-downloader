@@ -419,6 +419,22 @@ button {
         max-width: 95%;
     }
     
+    header h1 {
+        font-size: 1.8rem;
+        flex-wrap: wrap;
+    }
+    
+    .gradient-icon {
+        font-size: 2.2rem;
+    }
+    
+    .whatsapp-support {
+        bottom: 10px;
+        left: 10px;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
     .input-group {
         flex-direction: column;
     }
