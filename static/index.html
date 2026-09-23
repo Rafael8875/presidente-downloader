@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidente Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <div class="dashboard">
+        <header>
+            <h1><i class="fa-brands fa-instagram gradient-icon"></i> Presidente <span>Downloader</span></h1>
+            <p>Baixe vídeos e áudios do Instagram na melhor qualidade</p>
+        </header>
+
+        <main>
+            <div class="card input-section">
+                <div class="input-group">
+                    <input type="url" id="url-input" placeholder="Cole a URL do Instagram aqui (https://www.instagram.com/p/...)">
+                    <button id="analyze-btn" onclick="analyzeUrl()">
+                        <i class="fa-solid fa-magnifying-glass"></i> Analisar
+                    </button>
+                </div>
+            </div>
+
+            <div id="loading-area" class="hidden">
+                <div class="spinner"></div>
+                <p id="loading-text">Analisando conteúdo...</p>
+            </div>
+
+            <div id="result-area" class="card hidden fade-in">
+                <div class="result-content">
+                    <img id="result-thumb" src="" alt="Thumbnail" onerror="this.src='https://via.placeholder.com/300x300?text=Sem+Imagem'">
+                    <div class="result-info">
+                        <h3 id="result-title">Título do Vídeo</h3>
+                        <p id="result-duration"><i class="fa-regular fa-clock"></i> <span>00:00</span></p>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="startDownload('mp4')">
+                                <i class="fa-solid fa-video"></i> Baixar MP4
+                            </button>
+                            <button class="btn btn-secondary" onclick="startDownload('mp3')">
+                                <i class="fa-solid fa-music"></i> Extrair MP3
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="progress-area" class="card hidden fade-in">
+                <h3>Baixando...</h3>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="progress-percentage">0%</span>
+                    <span id="progress-speed">0 MB/s</span>
+                    <span id="progress-size">0 MB</span>
+                    <span id="progress-eta">ETA: 0s</span>
+                </div>
+                <p id="progress-status-text" class="status-text"></p>
+            </div>
+
+            <div class="card history-section">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Histórico de Downloads</h2>
+                <div id="history-list" class="history-list">
+                    <!-- History items will go here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <a href="https://wa.me/557996531966" target="_blank" class="whatsapp-support">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Suporte</span>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>
