@@ -1,29 +1,31 @@
-# Use a imagem oficial do Python 3.12 (leve)
+# Imagem oficial do Python 3.12 (leve)
 FROM python:3.12-slim
 
-# Instala o FFmpeg (Essencial para o yt-dlp juntar video e converter para mp3)
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=8000
+
+# FFmpeg é essencial: o Instagram entrega vídeo e áudio separados (DASH)
+# e o MP3 precisa de conversão.
 RUN apt-get update && \
-    apt-get install -y ffmpeg && \
+    apt-get install -y --no-install-recommends ffmpeg ca-certificates && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Define o diretório de trabalho
 WORKDIR /app
 
-# Copia e instala as dependências
+# Dependências primeiro (melhor cache de build)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copia todo o projeto para dentro do container
+# Código da aplicação
 COPY . .
 
-# Garante que as pastas existam e tenham permissão de escrita
-RUN mkdir -p downloads temp && \
+# Pastas graváveis (downloads/temp são efêmeros no Render)
+RUN mkdir -p downloads temp static && \
     chmod 777 downloads temp
 
-# A plataforma (Render/Railway) normalmente injeta a porta na variável PORT
-ENV PORT=8000
-EXPOSE $PORT
+EXPOSE 8000
 
-# Inicia o servidor
-CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT}"]
+# Render injeta a porta em $PORT; localmente usa 8000
+CMD ["sh", "-c", "exec uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}"]

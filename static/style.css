@@ -157,6 +157,23 @@ button {
     box-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
 }
 
+a.btn,
+#download-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    width: fit-content;
+}
+
 .btn-primary {
     background-color: var(--primary);
 }

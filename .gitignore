@@ -6,3 +6,4 @@ temp/*
 !temp/.gitkeep
 .env
 *.pyc
+cookies.txt

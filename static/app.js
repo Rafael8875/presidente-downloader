@@ -95,6 +95,7 @@ async function startDownload(format) {
     document.getElementById('progress-eta').textContent = 'ETA: --';
     document.getElementById('progress-status-text').textContent = 'Iniciando...';
     document.getElementById('progress-bar').style.backgroundColor = 'var(--primary)';
+    document.getElementById('download-link').classList.add('hidden');
     
     try {
         const response = await fetch('/api/download', {
@@ -151,12 +152,15 @@ async function checkProgress(downloadId) {
             document.getElementById('progress-percentage').textContent = `100%`;
             document.getElementById('progress-status-text').textContent = 'Concluído!';
             showToast('Download concluído com sucesso!');
-            
-            setTimeout(() => {
-                document.getElementById('progress-area').classList.add('hidden');
-                document.getElementById('url-input').value = '';
-                loadHistory();
-            }, 2000);
+
+            if (data.filename) {
+                const link = document.getElementById('download-link');
+                link.href = `/api/file/${encodeURIComponent(data.filename)}`;
+                link.classList.remove('hidden');
+            }
+
+            document.getElementById('url-input').value = '';
+            loadHistory();
             
         } else if (data.status === 'error') {
             clearInterval(checkProgressInterval);

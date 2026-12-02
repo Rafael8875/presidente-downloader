@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: presidente-downloader
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Opcional: conteúdo de um cookies.txt exportado do Instagram.
+      # Sem isso o app funciona para posts públicos (sujeito a rate-limit).
+      - key: COOKIES_TXT
+        sync: false
